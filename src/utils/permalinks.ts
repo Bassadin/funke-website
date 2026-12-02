@@ -110,14 +110,7 @@ type HrefDefinition = {
 };
 
 type PermalinkMenuValue =
-    | string
-    | number
-    | boolean
-    | null
-    | undefined
-    | HrefDefinition
-    | PermalinkMenuObject
-    | PermalinkMenuValue[];
+    string | number | boolean | null | undefined | HrefDefinition | PermalinkMenuObject | PermalinkMenuValue[];
 
 type PermalinkMenuObject = {
     [key: string]: PermalinkMenuValue;

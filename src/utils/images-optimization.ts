@@ -216,13 +216,7 @@ const getBreakpoints = ({
 };
 
 /* ** */
-export const astroAssetsOptimizer: ImagesOptimizer = async (
-    image,
-    breakpoints,
-    width,
-    height,
-    format = undefined
-) => {
+export const astroAssetsOptimizer: ImagesOptimizer = async (image, breakpoints, width, height, format = undefined) => {
     if (!image) {
         return [];
     }
