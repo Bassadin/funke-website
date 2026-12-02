@@ -79,52 +79,50 @@ const label = lightboxLabel || String(props.alt || 'Bild');
 const { class: imageClass, ...imageAttributes } = image?.attributes ?? {};
 ---
 
-{
-    !image ? (
-        <Fragment />
-    ) : lightbox && lightboxImage ? (
-        <div data-image-lightbox>
-            <button
-                type="button"
-                class="group block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 dark:focus-visible:ring-offset-slate-950"
-                aria-label="Bild vergroessert anzeigen"
-                data-lightbox-open
-            >
+{!image ? (
+    <Fragment />
+) : lightbox && lightboxImage ? (
+    <div data-image-lightbox>
+        <button
+            type="button"
+            class="group block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 dark:focus-visible:ring-offset-slate-950"
+            aria-label="Bild vergroessert anzeigen"
+            data-lightbox-open
+        >
+            <img
+                src={image.src}
+                crossorigin="anonymous"
+                referrerpolicy="no-referrer"
+                {...imageAttributes}
+                class={`${imageClass ?? ''} transition duration-200 group-hover:brightness-95`}
+            />
+        </button>
+        <dialog
+            class="m-auto w-[min(94vw,1200px)] max-w-none rounded-lg bg-transparent p-0 opacity-100 backdrop:bg-slate-950/80 motion-safe:scale-[0.98] motion-safe:opacity-0 motion-safe:transition-[opacity,transform] motion-safe:duration-[180ms] motion-safe:ease-out motion-safe:backdrop:bg-slate-950/0 motion-safe:backdrop:transition-colors motion-safe:backdrop:duration-[180ms] motion-safe:backdrop:ease-out motion-safe:data-[lightbox-state=closing]:scale-[0.98] motion-safe:data-[lightbox-state=closing]:opacity-0 motion-safe:data-[lightbox-state=closing]:backdrop:bg-slate-950/0 motion-safe:data-[lightbox-state=open]:scale-100 motion-safe:data-[lightbox-state=open]:opacity-100 motion-safe:data-[lightbox-state=open]:backdrop:bg-slate-950/80"
+            aria-label={label}
+            data-lightbox-dialog
+        >
+            <div class="relative">
+                <button
+                    type="button"
+                    class="absolute right-3 top-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-slate-950/80 text-white shadow-lg transition hover:bg-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    aria-label="Lightbox schliessen"
+                    data-lightbox-close
+                >
+                    <Icon name="tabler:x" class="h-5 w-5" aria-hidden="true" />
+                </button>
                 <img
-                    src={image.src}
+                    src={lightboxImage.src}
                     crossorigin="anonymous"
                     referrerpolicy="no-referrer"
-                    {...imageAttributes}
-                    class={`${imageClass ?? ''} transition duration-200 group-hover:brightness-95`}
+                    {...lightboxImage.attributes}
                 />
-            </button>
-            <dialog
-                class="m-auto w-[min(94vw,1200px)] max-w-none rounded-lg bg-transparent p-0 opacity-100 backdrop:bg-slate-950/80 motion-safe:scale-[0.98] motion-safe:opacity-0 motion-safe:transition-[opacity,transform] motion-safe:duration-[180ms] motion-safe:ease-out motion-safe:backdrop:bg-slate-950/0 motion-safe:backdrop:transition-colors motion-safe:backdrop:duration-[180ms] motion-safe:backdrop:ease-out motion-safe:data-[lightbox-state=closing]:scale-[0.98] motion-safe:data-[lightbox-state=closing]:opacity-0 motion-safe:data-[lightbox-state=closing]:backdrop:bg-slate-950/0 motion-safe:data-[lightbox-state=open]:scale-100 motion-safe:data-[lightbox-state=open]:opacity-100 motion-safe:data-[lightbox-state=open]:backdrop:bg-slate-950/80"
-                aria-label={label}
-                data-lightbox-dialog
-            >
-                <div class="relative">
-                    <button
-                        type="button"
-                        class="absolute right-3 top-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-slate-950/80 text-white shadow-lg transition hover:bg-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        aria-label="Lightbox schliessen"
-                        data-lightbox-close
-                    >
-                        <Icon name="tabler:x" class="h-5 w-5" aria-hidden="true" />
-                    </button>
-                    <img
-                        src={lightboxImage.src}
-                        crossorigin="anonymous"
-                        referrerpolicy="no-referrer"
-                        {...lightboxImage.attributes}
-                    />
-                </div>
-            </dialog>
-        </div>
-    ) : (
-        <img src={image.src} crossorigin="anonymous" referrerpolicy="no-referrer" {...image.attributes} />
-    )
-}
+            </div>
+        </dialog>
+    </div>
+) : (
+    <img src={image.src} crossorigin="anonymous" referrerpolicy="no-referrer" {...image.attributes} />
+)}
 
 <script>
     const bindImageLightboxes = () => {
